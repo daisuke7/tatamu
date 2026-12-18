@@ -79,6 +79,7 @@ The gate was **not met** on either axis (frontier models tie raw Rust exactly), 
 - **Full arc summary (gate → pivot → validation)**: [docs/44](docs/44-pivot-summary.md)
 - **Whole-project overview**: [docs/45](docs/45-project-overview.md) · **Chronological record with all links**: [docs/46](docs/46-timeline.md)
 - Legacy assets remain functional: `transpiler/` (tatamuc, 163-case unit corpus in CI), `dogfood/rust2ttm/` (frozen `.ttm` sources), [docs/tatamu-spec.md](docs/tatamu-spec.md) (dialect spec v0.5)
+- **Reading notes (2026-12-19)**: [docs/48](docs/48-rattle-notes.md) — what Anthropic's [rattle](https://github.com/anthropics/rattle), a verified Rust-like language, suggests for Tatamu (fault-injection rate of the roundtrip gate, anchor-name stability, agent-facing guide style). From reading its docs only; nothing was built or run
 
 ## Repository layout
 
@@ -156,6 +157,7 @@ Tatamu は 2026-08-17 に **AI-first な Rust 方言**(人間の書きやすさ�
 
 - **転回篇の総括**: [docs/44](docs/44-pivot-summary.md) / **全体統括**: [docs/45](docs/45-project-overview.md) / **時系列(全リンク付き)**: [docs/46](docs/46-timeline.md)
 - legacy 資産は現役のまま保存: `transpiler/`(tatamuc、unit 163 ケースを CI 維持)、`dogfood/rust2ttm/`(.ttm 正準ソース凍結)、[docs/tatamu-spec.md](docs/tatamu-spec.md)(方言仕様 v0.5)
+- **読書メモ(2026-12-19)**: [docs/48](docs/48-rattle-notes.md) — 検証付き Rust 系言語 Anthropic [rattle](https://github.com/anthropics/rattle) から Tatamu に持ち帰れるもの(roundtrip ゲートの欠陥検出率、アンカー名の安定性、エージェント向けガイドの書き方)。ドキュメントを読んだだけで、ビルド・実行はしていない
 
 ## 構成
 
