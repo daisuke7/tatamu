@@ -1,0 +1,122 @@
+{
+ "BASE": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M02": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M06": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M08": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M14": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M18": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M20": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M21": {
+  "exit": 1,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "89ef35e7959ce59b"
+ },
+ "M31": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M35": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M39": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M40": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M44": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M47": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M49": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M64": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M68": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M71": {
+  "exit": 1,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M72": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M74": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M75": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M76": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M78": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "9b84f8cec701d53e"
+ },
+ "M80": {
+  "exit": 0,
+  "strip": "aa2fe4c505e3ac5c",
+  "lens": "b263a54ab6a4b6d1"
+ }
+}

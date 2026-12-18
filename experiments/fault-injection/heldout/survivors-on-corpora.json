@@ -1,0 +1,2644 @@
+{
+ "BASE": {
+  "serde_core-1.0.229": {
+   "exit": 0,
+   "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+   "strip": "310169febf61f2a2",
+   "owners": "a4eaf36f640f6623"
+  },
+  "serde-1.0.229": {
+   "exit": 0,
+   "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+   "strip": "b855dce175ad19c0",
+   "owners": "03f9f51d41e807b9"
+  },
+  "serde_derive-1.0.229": {
+   "exit": 0,
+   "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+   "strip": "8b7704b7f8c8221e",
+   "owners": "d21a5dcc4a5322d7"
+  },
+  "regex-1.13.1": {
+   "exit": 0,
+   "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+   "strip": "bc594ad90879c8cc",
+   "owners": "aba6507c8a3be6ec"
+  },
+  "regex-syntax-0.8.11": {
+   "exit": 0,
+   "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+   "strip": "3a951491d6f14655",
+   "owners": "a3d256fca24460df"
+  },
+  "regex-automata-0.4.18": {
+   "exit": 0,
+   "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+   "strip": "496118fe80993019",
+   "owners": "bdaa534c9a493f47"
+  },
+  "memchr-2.8.3": {
+   "exit": 0,
+   "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+   "strip": "4c2c9b73ff1ac1ad",
+   "owners": "7a8c6e9fe87ef3e5"
+  },
+  "corvid": {
+   "exit": 0,
+   "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+   "strip": "8caae2a57f009630",
+   "owners": "00558b6380fdebdf"
+  },
+  "tool": {
+   "exit": 0,
+   "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+   "strip": "323eb04585ec5e00",
+   "owners": "f26b87c79e2d1524"
+  }
+ },
+ "M02": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M04": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 1,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 68/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [
+   "regex-automata-0.4.18"
+  ],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": [
+   "regex-automata-0.4.18"
+  ]
+ },
+ "M05": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "3380df110ecce4c6"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "3e3d9751c5b4a0c3"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "ec9ec9c3bd0e3ebb"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "5da2050c37af1ecc"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "9ce6378d6fcacc80"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "c8c74d3a3636c993"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "a4a97818558bb130"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "ec6ca71ebfa745af"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "854a784ce147af9d"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "serde_derive-1.0.229",
+   "regex-1.13.1",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3",
+   "corvid",
+   "tool"
+  ],
+  "summary_differs": []
+ },
+ "M06": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M08": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M10": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M12": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M13": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "7403f2737ba7e5d7"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "cc64cfc0560a383c"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d7fe15a21edde280"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "040ccb5567a93610"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "8c610a2abe91ffe7"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "cc2e87f13dc119e8"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "61027366119df83a"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "dfee562c67c65742"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "0c0e10adc8e3afa6"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "serde_derive-1.0.229",
+   "regex-1.13.1",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3",
+   "corvid",
+   "tool"
+  ],
+  "summary_differs": []
+ },
+ "M14": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M18": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M20": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M21": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M22": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 1,
+    "summary": "roundtrip: 28 files, fixpoint failures 1, byte-exact restores 27/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 101,
+    "summary": "",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 1,
+    "summary": "roundtrip: 45 files, fixpoint failures 1, byte-exact restores 44/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [
+   "serde_derive-1.0.229",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3"
+  ],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": [
+   "serde_derive-1.0.229",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3"
+  ]
+ },
+ "M24": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M26": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M28": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 1,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 16/19 checks: inline-guarantee failures 0, unknown owners 20",
+    "strip": "67729476149ed10a",
+    "owners": "63dd82822b3b0ccc"
+   },
+   "serde-1.0.229": {
+    "exit": 1,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 20/24 checks: inline-guarantee failures 0, unknown owners 21",
+    "strip": "bd4f3ddc186e0279",
+    "owners": "533628ed46d855ca"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 4",
+    "strip": "54922bab11042675",
+    "owners": "326ad356e2f72e9e"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 2",
+    "strip": "6bd6a163b13cd3b7",
+    "owners": "9b09e3d80f9e456d"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "caf77b2c9ee87b01",
+    "owners": "c229e95c23a725f5"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 1,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 69/72 checks: inline-guarantee failures 0, unknown owners 23",
+    "strip": "9bb4d6c2ee484a02",
+    "owners": "c8a1b4cf022f4a80"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 6",
+    "strip": "9e661283ac22caba",
+    "owners": "ce19eec20335c991"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "regex-automata-0.4.18"
+  ],
+  "strip_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "serde_derive-1.0.229",
+   "regex-1.13.1",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3"
+  ],
+  "owners_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "serde_derive-1.0.229",
+   "regex-1.13.1",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3"
+  ],
+  "summary_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "serde_derive-1.0.229",
+   "regex-1.13.1",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3"
+  ]
+ },
+ "M31": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M33": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 14",
+    "strip": "ba3e1975cc89bd90",
+    "owners": "ca84a24f4d046013"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 14",
+    "strip": "316e39e10546c6a0",
+    "owners": "dda3082deb0efa08"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229"
+  ],
+  "owners_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229"
+  ],
+  "summary_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229"
+  ]
+ },
+ "M35": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M37": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "1d078e2661a2a274"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "8ee013b4cdced646"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "9e749b662bcf923c"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "8f90042bd385efc8"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "d430c5c728265ff8"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3"
+  ],
+  "summary_differs": []
+ },
+ "M39": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M40": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M41": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 1,
+    "summary": "roundtrip: 19 files, fixpoint failures 3, byte-exact restores 16/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 1,
+    "summary": "roundtrip: 24 files, fixpoint failures 3, byte-exact restores 21/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 1,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 11/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 1,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 30/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 1,
+    "summary": "roundtrip: 72 files, fixpoint failures 2, byte-exact restores 66/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "regex-1.13.1",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18"
+  ],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "regex-1.13.1",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18"
+  ]
+ },
+ "M44": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M45": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "9e4d6d0895c1a6b3"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "5d099690d2c0dea0"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "a63b4d4d5ac66cdc"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "bcbd3ac8e9e6acd5"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "cb1b98a5755cc995"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "1356022f051a77ae"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "63a6f3ad45063aaf"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "ec6ca71ebfa745af"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "0109779f11fda2a2"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "serde_derive-1.0.229",
+   "regex-1.13.1",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3",
+   "corvid",
+   "tool"
+  ],
+  "summary_differs": []
+ },
+ "M47": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M49": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M50": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "849300072da10b34"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "c023b2fec1d57efd"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "741d7c183a08d6eb"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "220d43d8a7e1b099"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "1bb761406e5ee9cb"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "02f8773dc561fbd8"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229",
+   "serde_derive-1.0.229",
+   "regex-syntax-0.8.11",
+   "regex-automata-0.4.18",
+   "memchr-2.8.3"
+  ],
+  "summary_differs": []
+ },
+ "M60": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M64": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M68": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M69": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M71": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M72": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M74": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M75": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M76": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M78": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ },
+ "M79": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a128567efb1f8db7"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "cb8ff1f273e0ffaa"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [
+   "serde_core-1.0.229",
+   "serde-1.0.229"
+  ],
+  "summary_differs": []
+ },
+ "M80": {
+  "obs": {
+   "serde_core-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "310169febf61f2a2",
+    "owners": "a4eaf36f640f6623"
+   },
+   "serde-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9",
+    "strip": "b855dce175ad19c0",
+    "owners": "03f9f51d41e807b9"
+   },
+   "serde_derive-1.0.229": {
+    "exit": 0,
+    "summary": "roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1",
+    "strip": "8b7704b7f8c8221e",
+    "owners": "d21a5dcc4a5322d7"
+   },
+   "regex-1.13.1": {
+    "exit": 0,
+    "summary": "roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "bc594ad90879c8cc",
+    "owners": "aba6507c8a3be6ec"
+   },
+   "regex-syntax-0.8.11": {
+    "exit": 0,
+    "summary": "roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "3a951491d6f14655",
+    "owners": "a3d256fca24460df"
+   },
+   "regex-automata-0.4.18": {
+    "exit": 0,
+    "summary": "roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "496118fe80993019",
+    "owners": "bdaa534c9a493f47"
+   },
+   "memchr-2.8.3": {
+    "exit": 0,
+    "summary": "roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3",
+    "strip": "4c2c9b73ff1ac1ad",
+    "owners": "7a8c6e9fe87ef3e5"
+   },
+   "corvid": {
+    "exit": 0,
+    "summary": "roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "8caae2a57f009630",
+    "owners": "00558b6380fdebdf"
+   },
+   "tool": {
+    "exit": 0,
+    "summary": "roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0",
+    "strip": "323eb04585ec5e00",
+    "owners": "f26b87c79e2d1524"
+   }
+  },
+  "gate_caught": [],
+  "strip_differs": [],
+  "owners_differs": [],
+  "summary_differs": []
+ }
+}

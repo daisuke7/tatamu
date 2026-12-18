@@ -1,0 +1,3 @@
+/*!
+ * Block-form crate docs.
+ */
