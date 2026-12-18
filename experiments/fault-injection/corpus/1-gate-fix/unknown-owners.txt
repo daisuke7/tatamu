@@ -1,0 +1,82 @@
+arch/all/twoway.rs: `tests::suffix_reverse::assert_suffix_min::assert_suffix_max::qc_suffix_forward_maximal::qc_suffix_reverse_maximal` is not an item path
+arch/x86_64/memchr.rs: `unsafe_ifunc::Fn::RealFn::FN::find_avx2::find_sse2::find_fallback::detect` is not an item path
+memmem/searcher.rs: `do_packed_search::MIN_LEN::MAX_LEN` is not an item path
+tests/memchr/prop.rs: `define_memchr_quickcheck::qc_memchr_matches_naive::qc_memrchr_matches_naive::qc_memchr2_matches_naive::qc_memrchr2_matches_naive::qc_memchr3_matches_naive::qc_memrchr3_matches_naive::qc_memchr_double_ended_iter::qc_memchr2_double_ended_iter::qc_memchr3_double_ended_iter::qc_memchr1_iter::qc_memchr1_rev_iter::qc_memchr2_iter::qc_memchr2_rev_iter::qc_memchr3_iter::qc_memchr3_rev_iter::qc_memchr1_iter_size_hint` is not an item path
+dfa/automaton.rs: `OverlappingState::ev_eoi` is not an item path
+dfa/sparse.rs: `tests::use crate` is not an item path
+hybrid/dfa.rs: `OverlappingState::ev_eoi` is not an item path
+hybrid/dfa.rs: `Cache::memory_usage::ID_SIZE::STATE_SIZE` is not an item path
+hybrid/dfa.rs: `LazyRef::memory_usage_for_one_more_state::ID_SIZE::STATE_SIZE` is not an item path
+hybrid/dfa.rs: `minimum_cache_capacity::ID_SIZE::STATE_SIZE` is not an item path
+hybrid/dfa.rs: `tests::use super` is not an item path
+hybrid/regex.rs: `Regex::everse` is not an item path
+meta/regex.rs: `tests::use super` is not an item path
+nfa/thompson/backtrack.rs: `tests::use super` is not an item path
+nfa/thompson/builder.rs: `Builder::everse` is not an item path
+nfa/thompson/builder.rs: `tests::use super` is not an item path
+nfa/thompson/literal_trie.rs: `LiteralTrie::ev` is not an item path
+nfa/thompson/nfa.rs: `Inner::everse` is not an item path
+nfa/thompson/nfa.rs: `tests::use crate` is not an item path
+nfa/thompson/range_trie.rs: `Transition::ange` is not an item path
+nfa/thompson/range_trie.rs: `NextInsert::anges` is not an item path
+util/lazy.rs: `T::get` is not an item path
+util/lazy.rs: `lazy::T::get` is not an item path
+util/lazy.rs: `lazy::T::poll` is not an item path
+util/lazy.rs: `lazy::T::get` is not an item path
+util/lazy.rs: `lazy::T::poll` is not an item path
+util/pool.rs: `T::get` is not an item path
+util/pool.rs: `T::put` is not an item path
+util/pool.rs: `inner::T::get` is not an item path
+util/pool.rs: `inner::T::get_slow` is not an item path
+util/pool.rs: `inner::T::put_value` is not an item path
+util/pool.rs: `inner::T::guard_owned` is not an item path
+util/pool.rs: `inner::T::guard_stack` is not an item path
+util/pool.rs: `inner::T::guard_stack_transient` is not an item path
+util/pool.rs: `inner::T::value` is not an item path
+util/pool.rs: `inner::T::value_mut` is not an item path
+util/pool.rs: `inner::T::put` is not an item path
+util/pool.rs: `inner::T::put_imp` is not an item path
+util/pool.rs: `inner::T::get` is not an item path
+util/pool.rs: `inner::T::put_value` is not an item path
+util/pool.rs: `inner::T::value` is not an item path
+util/pool.rs: `inner::T::value_mut` is not an item path
+util/pool.rs: `inner::T::put` is not an item path
+util/pool.rs: `inner::T::put_imp` is not an item path
+util/search.rs: `tests::use super` is not an item path
+ast/mod.rs: `ClassSetBinaryOp::hs` is not an item path
+ast/mod.rs: `tests::use super` is not an item path
+hir/interval.rs: `IntervalSet::anges` is not an item path
+hir/translate.rs: `tests::use super` is not an item path
+unicode.rs: `property_values::imp::imp` is not an item path
+de/impls.rs: `Deserialize::deserialize` is not an item path
+de/impls.rs: `seq_impl::deserialize::SeqVisitor::Value::expecting::visit_seq::deserialize_in_place::SeqInPlaceVisitor::Value::expecting::visit_seq` is not an item path
+de/impls.rs: `Deserialize` is not an item path
+de/impls.rs: `map_impl::deserialize::MapVisitor::Value::expecting::visit_map` is not an item path
+de/impls.rs: `Duration::deserialize::Field::deserialize::FieldVisitor::Value::expecting::visit_str::visit_bytes::check_overflow::NANOS_PER_SEC::DurationVisitor::Value::expecting::visit_seq::visit_map::FIELDS` is not an item path
+de/impls.rs: `Bound::deserialize::Field::deserialize::FieldVisitor::Value::expecting::visit_u64::visit_str::visit_bytes::BoundVisitor::Value::expecting::visit_enum::VARIANTS` is not an item path
+de/value.rs: `impl_copy_clone::clone` is not an item path
+de/value.rs: `IntoDeserializer` is not an item path
+ser/impls.rs: `Serialize` is not an item path
+ser/impls.rs: `deref_impl::serialize` is not an item path
+ser/impls.rs: `Ipv4Addr::serialize::MAX_LEN` is not an item path
+ser/impls.rs: `SocketAddrV6::serialize::MAX_LEN` is not an item path
+ser/mod.rs: `declare_error_trait::Error::custom` is not an item path
+bound.rs: `with_bound::FindTyParams::visit_field::visit_path` is not an item path
+bound.rs: `with_bound::FindTyParams::visit_field::visit_path::visit_type` is not an item path
+bound.rs: `with_bound::FindTyParams::visit_field::visit_path::visit_type::visit_path_segment::visit_path_arguments::visit_return_type::visit_type_param_bound::visit_macro` is not an item path
+bound.rs: `with_bound::FindTyParams::visit_field::visit_path::visit_type::visit_path_segment::visit_path_arguments::visit_return_type::visit_type_param_bound::visit_macro::make_where_bounded_type` is not an item path
+de/enum_.rs: `prepare_enum_variant_enum::VARIANTS` is not an item path
+core/de/impls.rs: `Deserialize::deserialize` is not an item path
+core/de/impls.rs: `seq_impl::deserialize::SeqVisitor::Value::expecting::visit_seq::deserialize_in_place::SeqInPlaceVisitor::Value::expecting::visit_seq` is not an item path
+core/de/impls.rs: `Deserialize` is not an item path
+core/de/impls.rs: `map_impl::deserialize::MapVisitor::Value::expecting::visit_map` is not an item path
+core/de/impls.rs: `Duration::deserialize::Field::deserialize::FieldVisitor::Value::expecting::visit_str::visit_bytes::check_overflow::NANOS_PER_SEC::DurationVisitor::Value::expecting::visit_seq::visit_map::FIELDS` is not an item path
+core/de/impls.rs: `Bound::deserialize::Field::deserialize::FieldVisitor::Value::expecting::visit_u64::visit_str::visit_bytes::BoundVisitor::Value::expecting::visit_enum::VARIANTS` is not an item path
+core/de/value.rs: `impl_copy_clone::clone` is not an item path
+core/de/value.rs: `IntoDeserializer` is not an item path
+core/ser/impls.rs: `Serialize` is not an item path
+core/ser/impls.rs: `deref_impl::serialize` is not an item path
+core/ser/impls.rs: `Ipv4Addr::serialize::MAX_LEN` is not an item path
+core/ser/impls.rs: `SocketAddrV6::serialize::MAX_LEN` is not an item path
+core/ser/mod.rs: `declare_error_trait::Error::custom` is not an item path
+private/de.rs: `content::use lib` is not an item path

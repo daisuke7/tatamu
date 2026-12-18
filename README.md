@@ -32,10 +32,11 @@ Reduction tracks comment density — the value is largest on doc-culture crates,
 
 ## Guarantees
 
-- **Byte-exact restoration**, verified on 10 corpora / 231 files (once_cell, serde, serde_core, serde_derive, regex, regex-syntax, regex-automata, memchr, tatamu itself, a synthetic protocol crate): **231/231**, zero known inexactness classes ([docs/43](docs/43-blockdoc-ci.md))
-- Semantic safety by construction: code lines are copied, never reformatted; every stripped file passes a doc-attr-stripped AST equality self-check
-- SAFETY comments (with continuation lines), plain `/* */` block comments, and file preambles stay inline; `/*!` and `/** */` doc forms are preserved via ledger markers
-- The whole pipeline is gated in CI: fixture roundtrips packing every hardened failure class (cfg twins, multi-line attributes, rustfmt-wrapped where clauses, macro docs, alignment padding, …), a self-roundtrip, and lens checks
+- **Byte-exact restoration**, verified on 9 corpora / 246 files (serde_core 1.0.229, serde 1.0.229, serde_derive 1.0.229, regex 1.13.1, regex-syntax 0.8.11, regex-automata 0.4.18, memchr 2.8.3, tatamu itself, a synthetic protocol crate): **246/246** (2026-12-19, [docs/49](docs/49-fault-injection.md) §10–11). The earlier 231/231 ([docs/43](docs/43-blockdoc-ci.md)) missed one class that regex-syntax 0.8.11 hits — doc lines with no space after `///` — fixed on 2026-12-19; once_cell was not re-measured
+- Semantic safety by construction: code lines are copied, never reformatted; every stripped file passes a doc-attr-stripped AST equality self-check, and a stripped file that no longer parses (while its original does) fails it
+- SAFETY comments (with continuation lines), plain `/* */` block comments, and file preambles stay inline; `/*!` and `/** */` doc forms are preserved via ledger markers. The first two are checked by `roundtrip` (0 violations on the corpora above, including ~230 SAFETY lines in memchr and regex-automata); preambles are not checked
+- `tatamu roundtrip` fails (non-zero exit) on a fixpoint failure, **any non-byte-exact restore**, or an inline-guarantee failure. It also reports ledger owners that a syn-based oracle cannot find as item paths (not fatal: items inside macro bodies are invisible to syn)
+- The whole pipeline is gated in CI: fixture roundtrips packing every hardened failure class (cfg twins, multi-line attributes, rustfmt-wrapped where clauses, macro docs, alignment padding, no-space doc lines, `r`-prefixed fields, impls whose generics hold `->`, fn-local items, …), a self-roundtrip, lens checks, and ledger-version refusal. Planted-fault detection: 16/16 in CI, 15/16 by the CLI exit code alone ([docs/49](docs/49-fault-injection.md); these faults were also the fixes' targets, so treat the figure as a regression check)
 
 ## What the experiments showed
 
@@ -66,7 +67,7 @@ Recommended agent-prompt wording when handing over stripped code (this exact fra
 
 > The codebase has its comments and docs externalized into sidecar ledgers. The code is byte-identical to the original otherwise. `./owners` lists items; `./notes <name>` prints one item's docs and comments (suffix match; use a file stem for module docs). **Before writing any code, consult `./notes` for the items you are about to modify or imitate** — skip fetching only when the answer is plainly visible in the code.
 
-Ledger format (`<file>.doc.md`): `## owner` sections with doc bodies and `~ above|tail|float \`anchor\`#n: text` entries; physical-line anchors with scope-qualified owners (`once_box::OnceBox::get_or_try_init`), `#n` shadows for cfg twins, indent/alignment deltas (`above+4`, `tail+1`), and form markers (`~ form: block|inline`). See [docs/36](docs/36-strip-pivot.md) and [docs/38](docs/38-subdir-hardening.md).
+Ledger format (`<file>.doc.md`): `## owner` sections with doc bodies and `~ above|tail|float \`anchor\`#n: text` entries; physical-line anchors with scope-qualified owners (`once_box::OnceBox::get_or_try_init`), `#n` shadows for cfg twins, indent/alignment deltas (`above+4`, `tail+1`), form markers (`~ form: block|inline`), and `\^` for a doc line with no space after its `///`. The second line is the format version, `~ ledger: 2`; `restore` refuses a ledger of any other version (one without the line is version 1, written before 2026-12-19, whose owner names differ) before writing anything — restore it with the tatamu that stripped it, or strip the original again. See [docs/36](docs/36-strip-pivot.md), [docs/38](docs/38-subdir-hardening.md) and [docs/49](docs/49-fault-injection.md) §11.
 
 ## Project history — this began as a language
 
@@ -80,6 +81,7 @@ The gate was **not met** on either axis (frontier models tie raw Rust exactly), 
 - **Whole-project overview**: [docs/45](docs/45-project-overview.md) · **Chronological record with all links**: [docs/46](docs/46-timeline.md)
 - Legacy assets remain functional: `transpiler/` (tatamuc, 163-case unit corpus in CI), `dogfood/rust2ttm/` (frozen `.ttm` sources), [docs/tatamu-spec.md](docs/tatamu-spec.md) (dialect spec v0.5)
 - **Reading notes (2026-12-19)**: [docs/48](docs/48-rattle-notes.md) — what Anthropic's [rattle](https://github.com/anthropics/rattle), a verified Rust-like language, suggests for Tatamu (fault-injection rate of the roundtrip gate, anchor-name stability, agent-facing guide style). From reading its docs only; nothing was built or run
+- **Fault-injection study (2026-12-19)**: [docs/49](docs/49-fault-injection.md) — 17 faults planted into the tool to measure the roundtrip gate (CLI caught 9/16), the checks added to close the gaps, four real naming/restoration bugs those checks found in the corpora and their fixes, ledger format versioning, and an overall assessment (§12)
 
 ## Repository layout
 
@@ -117,10 +119,11 @@ tatamu roundtrip src/ work/        # ゲート: strip∘restore∘strip 不動�
 
 ## 保証
 
-- **バイト完全一致の復元**: 10コーパス・231ファイル(once_cell / serde 系 / regex 系 / memchr / 自分自身 / 合成クレート)で **231/231、既知の非一致クラスゼロ**([docs/43](docs/43-blockdoc-ci.md))
-- 構成による意味安全: コード行はコピーのみで再整形しない+doc 除去 AST 同値の自己検査
-- SAFETY コメント(継続行込み)・素の `/* */`・ファイル前書きは inline 温存。`/*!`・`/** */` の形式は台帳マーカーで保存
-- パイプライン全体を CI でゲート化(故障クラス全部入りフィクスチャ+自己 roundtrip+lens 検査)
+- **バイト完全一致の復元**: 9コーパス・246ファイル(serde_core / serde / serde_derive 1.0.229、regex 1.13.1、regex-syntax 0.8.11、regex-automata 0.4.18、memchr 2.8.3、自分自身、合成クレート)で **246/246**(2026-12-19、[docs/49](docs/49-fault-injection.md) §10〜11)。以前の 231/231([docs/43](docs/43-blockdoc-ci.md))は、regex-syntax 0.8.11 が当たる非一致クラス(`///` の直後にスペースがない doc 行)を見逃していた。2026-12-19 に修正済み。once_cell は再測定していない
+- 構成による意味安全: コード行はコピーのみで再整形しない+doc 除去 AST 同値の自己検査。元ファイルが構文解析できるのに strip 後ができなければ失敗にする
+- SAFETY コメント(継続行込み)・素の `/* */`・ファイル前書きは inline 温存。`/*!`・`/** */` の形式は台帳マーカーで保存。前2者は `roundtrip` が検査する(上記コーパスで違反0件。memchr と regex-automata の SAFETY 行約230行を含む)。前書きは検査していない
+- `tatamu roundtrip` は、fixpoint の失敗・**バイト一致の失敗**・inline 保証の失敗のどれでも非0で終了する。syn による oracle で item パスとして見つからない台帳 owner も報告する(マクロ本体の中の item は syn から見えないので、失敗にはしない)
+- パイプライン全体を CI でゲート化(故障クラス全部入りフィクスチャ+自己 roundtrip+lens 検査+台帳の版の拒否)。埋め込んだ欠陥の検出: CI で 16/16、CLI の終了コードだけで 15/16([docs/49](docs/49-fault-injection.md)。修正の目標にした欠陥なので、回帰テストの数字として扱う)
 
 ## 実験が示したこと
 
@@ -145,7 +148,7 @@ stripped コードをエージェントに渡す際の推奨文言(実験で検�
 
 > このコードベースはコメント・doc がサイドカー台帳に外部化されている(それ以外はバイト同一)。`./owners` で一覧、`./notes <名前>` で1項目の doc・コメントを取得(接尾一致、モジュール doc はファイル stem)。**コードを書く前に、変更・模倣する項目の `./notes` を必ず引くこと** — コードから自明な場合のみ省略してよい。
 
-台帳フォーマットの詳細は [docs/36](docs/36-strip-pivot.md)・[docs/38](docs/38-subdir-hardening.md)。
+台帳フォーマットの詳細は [docs/36](docs/36-strip-pivot.md)・[docs/38](docs/38-subdir-hardening.md)。台帳の2行目は形式の版 `~ ledger: 2` で、`restore` は他の版の台帳を、何も書き出す前に拒否する(行がないものは 2026-12-19 より前の版1で、owner 名が異なる)。版1の台帳は、strip したときの tatamu で restore するか、元のソースから strip し直す([docs/49](docs/49-fault-injection.md) §11)。
 
 ## 経緯 — このプロジェクトは言語として始まった
 
@@ -158,6 +161,7 @@ Tatamu は 2026-08-17 に **AI-first な Rust 方言**(人間の書きやすさ�
 - **転回篇の総括**: [docs/44](docs/44-pivot-summary.md) / **全体統括**: [docs/45](docs/45-project-overview.md) / **時系列(全リンク付き)**: [docs/46](docs/46-timeline.md)
 - legacy 資産は現役のまま保存: `transpiler/`(tatamuc、unit 163 ケースを CI 維持)、`dogfood/rust2ttm/`(.ttm 正準ソース凍結)、[docs/tatamu-spec.md](docs/tatamu-spec.md)(方言仕様 v0.5)
 - **読書メモ(2026-12-19)**: [docs/48](docs/48-rattle-notes.md) — 検証付き Rust 系言語 Anthropic [rattle](https://github.com/anthropics/rattle) から Tatamu に持ち帰れるもの(roundtrip ゲートの欠陥検出率、アンカー名の安定性、エージェント向けガイドの書き方)。ドキュメントを読んだだけで、ビルド・実行はしていない
+- **欠陥埋め込み実験(2026-12-19)**: [docs/49](docs/49-fault-injection.md) — tool に欠陥17件を埋め込んで roundtrip ゲートを測定(CLI は 9/16 しか検出しなかった)、穴を塞ぐ検査の追加、その検査が実コーパスで見つけた命名・復元のバグ4種とその修正、台帳の形式版、総評(§12)
 
 ## 構成
 
