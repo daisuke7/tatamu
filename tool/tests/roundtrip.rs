@@ -124,11 +124,11 @@ fn restore_refuses_foreign_ledger_versions() {
     assert!(st.status.success(), "strip failed");
     let ledger = stripped.join("edge.doc.md");
     let text = fs::read_to_string(&ledger).unwrap();
-    assert_eq!(text.lines().nth(1), Some("~ ledger: 2"), "version line missing");
-    // version 1 (no line) and an unknown future version are both refused
+    assert_eq!(text.lines().nth(1), Some("~ ledger: 3"), "version line missing");
+    // version 1 (no line) and an unknown future version (9) are both refused
     for (tag, edited) in [
-        ("v1", text.replacen("~ ledger: 2\n", "", 1)),
-        ("v3", text.replacen("~ ledger: 2", "~ ledger: 3", 1)),
+        ("v1", text.replacen("~ ledger: 3\n", "", 1)),
+        ("v9", text.replacen("~ ledger: 3", "~ ledger: 9", 1)),
     ] {
         fs::write(&ledger, &edited).unwrap();
         let out = work.join(format!("restored-{tag}"));

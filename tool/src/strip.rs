@@ -31,6 +31,10 @@ pub(crate) struct SLine {
     /// doc form of `docs`: 0 = `///` lines, 1 = multi-line `/** */` block,
     /// 2 = single-line `/** ... */`
     pub docs_form: u8,
+    /// raw opener / closer lines of a clean multi-line `/** */` block
+    /// (`docs_form` 1), kept so restore can reproduce their indentation
+    pub docs_open: Option<String>,
+    pub docs_close: Option<String>,
 }
 struct Stripped {
     pub text: String,
@@ -39,6 +43,9 @@ struct Stripped {
     /// true when the module docs came from a clean standalone `/*! ... */`
     /// block, so restore can reproduce that form byte-exactly
     pub intro_block: bool,
+    /// raw opener / closer lines of that `/*!` block
+    pub intro_open: Option<String>,
+    pub intro_close: Option<String>,
 }
 pub(crate) struct JoinedRaw {
     pub text: String,
@@ -94,6 +101,10 @@ fn strip_source(src: &str) -> Stripped {
     let mut docs_form: u8 = 0;
     let mut intro: Vec<String> = Vec::new();
     let mut intro_block = false;
+    let mut docs_open: Option<String> = None;
+    let mut docs_close: Option<String> = None;
+    let mut intro_open: Option<String> = None;
+    let mut intro_close: Option<String> = None;
     let mut in_block = false;
     let mut keep_block = false;
     let mut str_open = false;
@@ -111,6 +122,8 @@ fn strip_source(src: &str) -> Stripped {
                 tail: None,
                 docs: std::mem::take(&mut pending_docs),
                 docs_form: std::mem::take(&mut docs_form),
+                docs_open: docs_open.take(),
+                docs_close: docs_close.take(),
             });
             continue;
         }
@@ -128,6 +141,8 @@ fn strip_source(src: &str) -> Stripped {
                     tail: None,
                     docs: std::mem::take(&mut pending_docs),
                     docs_form: std::mem::take(&mut docs_form),
+                    docs_open: docs_open.take(),
+                    docs_close: docs_close.take(),
                 });
             }
             continue;
@@ -148,8 +163,10 @@ fn strip_source(src: &str) -> Stripped {
                         line[..e].trim().is_empty() && line[e + 2..].trim().is_empty();
                     if block_mode == 1 && intro_block && clean_close {
                         // standalone `*/` closing a clean module-doc block
+                        intro_close = Some(line.clone());
                     } else if block_mode == 2 && docs_form == 1 && clean_close {
                         // standalone `*/` closing a clean item-doc block
+                        docs_close = Some(line.clone());
                     } else {
                         if block_mode == 1 && intro_block {
                             intro_block = false;
@@ -221,7 +238,12 @@ fn strip_source(src: &str) -> Stripped {
                     // standalone one keeps its whole line, an inline one
                     // stays embedded in the code line. Only doc blocks
                     // (`/*!`, `/**`) are externalized.
-                    if mode == 0 {
+                    // A doc block sharing its line with code (`/** d */ fn f()`)
+                    // is kept in place like a plain one: externalizing it
+                    // would split the line (docs/49 §13.3, p4).
+                    let shares_line =
+                        !standalone || !line[s + 4 + mstrip + rel..].trim().is_empty();
+                    if mode == 0 || shares_line {
                         if standalone {
                             keep_whole = true;
                         }
@@ -267,9 +289,11 @@ fn strip_source(src: &str) -> Stripped {
                         // clean `/*!` opener on its own line: remember the
                         // block form instead of pushing an empty intro line
                         intro_block = true;
+                        intro_open = Some(line.clone());
                     } else if mode == 2 && standalone && txt.is_empty() && pending_docs.is_empty() {
                         // clean `/**` opener on its own line
                         docs_form = 1;
+                        docs_open = Some(line.clone());
                     } else {
                         if mode == 1 {
                             intro_block = false;
@@ -376,6 +400,8 @@ fn strip_source(src: &str) -> Stripped {
             tail,
             docs: std::mem::take(&mut pending_docs),
             docs_form: std::mem::take(&mut docs_form),
+            docs_open: docs_open.take(),
+            docs_close: docs_close.take(),
         });
         let d = crate::textual::macro_open_depth(&strip_lits(&code));
         if d > 0 {
@@ -405,10 +431,18 @@ fn strip_source(src: &str) -> Stripped {
         }
     }
     Stripped {
-        text: format!("{}\n", out.join("\n")),
+        // a file holding nothing but module docs strips to an empty file,
+        // not to one blank line (docs/49 §13.3, p0)
+        text: if out.is_empty() {
+            String::new()
+        } else {
+            format!("{}\n", out.join("\n"))
+        },
         slines,
         intro,
         intro_block,
+        intro_open,
+        intro_close,
     }
 }
 pub(crate) fn join_raw(slines: &[SLine]) -> Vec<JoinedRaw> {
@@ -443,7 +477,8 @@ pub(crate) fn join_raw(slines: &[SLine]) -> Vec<JoinedRaw> {
         let bare = strip_lits(&b.text);
         let depth = count_of(&bare, &['(', '[']) as i64 - count_of(&bare, &[')', ']']) as i64;
         let next = slines.get(i + 1).map(|r| r.code.trim()).unwrap_or("");
-        let terminated = ends_terminated(&bare) || next.starts_with('}') || next.is_empty();
+        let terminated = (ends_terminated(&bare) || next.starts_with('}') || next.is_empty())
+            && !open_generics(&bare);
         if depth <= 0 && terminated {
             joined.push(buf.take().unwrap());
         }
@@ -452,6 +487,32 @@ pub(crate) fn join_raw(slines: &[SLine]) -> Vec<JoinedRaw> {
         joined.push(b)
     }
     joined
+}
+/// An item header whose `<...>` generics are still open at the end of the
+/// buffer (`impl<` / `    T: Debug,` / `> Display for W<T> {`): keep joining,
+/// or the `,` ends the logical line and the impl loses its name.
+fn open_generics(bare: &str) -> bool {
+    static RE_HEAD: OnceLock<regex::Regex> = OnceLock::new();
+    if !crate::textual::re(
+        r"^(?:pub(?:\([^)]*\))?\s+)?(?:unsafe\s+)?(?:impl|fn|struct|enum|trait|union|type)\b",
+        &RE_HEAD,
+    )
+    .is_match(bare.trim_start())
+    {
+        return false;
+    }
+    let b = bare.as_bytes();
+    let mut depth = 0i64;
+    for (i, c) in b.iter().enumerate() {
+        match c {
+            b'<' => depth += 1,
+            b'>' if i > 0 && (b[i - 1] == b'-' || b[i - 1] == b'=') => {}
+            b'>' => depth -= 1,
+            b'{' | b';' if depth <= 0 => return false,
+            _ => {}
+        }
+    }
+    depth > 0
 }
 fn qualify_owner(stack: &[(String, i64, i64)], name: String) -> String {
     match stack.last() {
@@ -686,17 +747,79 @@ fn phys_keys(
     }
     keys
 }
+/// One item's doc block as it goes to the ledger.
+pub(crate) struct DocOut {
+    pub name: String,
+    pub body: Vec<String>,
+    pub form: u8,
+    /// opener / closer of a block form, when they differ from the default
+    /// `{ind}/**` / `{ind}*/` (a ` * ` gutter closes with ` */`)
+    pub open: Option<String>,
+    pub close: Option<String>,
+    /// attribute lines that sit above the docs (`#[cfg(x)]` then `/// d`);
+    /// 0, the default, puts the docs above every attribute
+    pub attrs_above: usize,
+}
+/// A logical line made only of attributes (`#[a] #[b(..)]`), or the first
+/// line of one that continues (`#[cfg_attr(`). `#[allow(x)] A,` is not.
+pub(crate) fn attr_only(t: &str) -> bool {
+    if !t.trim_start().starts_with("#[") {
+        return false;
+    }
+    let mut rest = strip_lits(t.trim());
+    loop {
+        let r = rest.trim_start();
+        if r.is_empty() {
+            return true;
+        }
+        if !r.starts_with("#[") {
+            return false;
+        }
+        let b = r.as_bytes();
+        let mut depth = 0i64;
+        let mut end = None;
+        for (i, c) in b.iter().enumerate() {
+            match c {
+                b'[' | b'(' | b'{' => depth += 1,
+                b']' | b')' | b'}' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        end = Some(i + 1);
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+        match end {
+            Some(e) => rest = r[e..].to_string(),
+            None => return true,
+        }
+    }
+}
+/// Number of attribute-only logical lines right above joined line `k`.
+fn attr_run(joined: &[JoinedRaw], k: usize) -> usize {
+    let mut kk = k;
+    while kk > 0 && attr_only(&joined[kk - 1].text) {
+        kk -= 1
+    }
+    k - kk
+}
 fn collect_strip(
     slines: &[SLine],
     has_intro: bool,
-) -> (Vec<LedgerEntry>, Vec<(String, Vec<String>, u8)>) {
+) -> (Vec<LedgerEntry>, Vec<DocOut>) {
     let joined = join_raw(slines);
     let owners = owner_walk(&joined);
     let keys = phys_keys(slines, &joined, &owners);
     let mut entries = Vec::new();
-    let mut docs: Vec<(String, Vec<String>, u8)> = Vec::new();
+    let mut docs: Vec<DocOut> = Vec::new();
     let mut doc_pool: Vec<String> = Vec::new();
     let mut doc_pool_form: u8 = 0;
+    let mut doc_pool_open: Option<String> = None;
+    let mut doc_pool_close: Option<String> = None;
+    // joined line whose physical line the pooled docs sit above
+    let mut doc_pool_at = 0usize;
     // Items redeclared under a different cfg (std/no_std variants) share an
     // owner label; the n-th declaration gets an `#n` shadow so its docs can
     // find their way back to the right one.
@@ -708,7 +831,12 @@ fn collect_strip(
         }
         for i in j.lo..=j.hi {
             if !slines[i].docs.is_empty() {
+                if doc_pool.is_empty() {
+                    doc_pool_at = k;
+                }
                 doc_pool_form = slines[i].docs_form;
+                doc_pool_open = slines[i].docs_open.clone();
+                doc_pool_close = slines[i].docs_close.clone();
             }
             doc_pool.extend(slines[i].docs.iter().cloned());
         }
@@ -719,11 +847,24 @@ fn collect_strip(
             } else {
                 owner.clone()
             };
-            docs.push((
+            let ind = indent_of(&slines[j.lo].code);
+            let form = std::mem::take(&mut doc_pool_form);
+            let (open, close) = (doc_pool_open.take(), doc_pool_close.take());
+            let differs = |raw: Option<String>, dflt: String| raw.filter(|r| *r != dflt);
+            let (open, close) = if form == 1 {
+                (differs(open, format!("{ind}/**")), differs(close, format!("{ind}*/")))
+            } else {
+                (None, None)
+            };
+            let run = attr_run(&joined, k);
+            docs.push(DocOut {
                 name,
-                std::mem::take(&mut doc_pool),
-                std::mem::take(&mut doc_pool_form),
-            ));
+                body: std::mem::take(&mut doc_pool),
+                form,
+                open,
+                close,
+                attrs_above: run.saturating_sub(k - doc_pool_at),
+            });
         } else if !*resolved && !doc_pool.is_empty() && !t_is_attr(&j.text) {
             doc_pool.clear();
             eprintln!(
@@ -839,13 +980,15 @@ fn render_strip_sidecar(
     mod_name: &str,
     intro: &[String],
     intro_block: bool,
-    docs: &[(String, Vec<String>, u8)],
+    intro_open: &Option<String>,
+    intro_close: &Option<String>,
+    docs: &[DocOut],
     entries: &[LedgerEntry],
 ) -> String {
     if intro.is_empty() && docs.is_empty() && entries.is_empty() {
         return String::new();
     }
-    let mut owners: Vec<String> = docs.iter().map(|(n, _, _)| n.clone()).collect();
+    let mut owners: Vec<String> = docs.iter().map(|d| d.name.clone()).collect();
     for e in entries {
         if !owners.iter().any(|n| *n == e.owner) {
             owners.push(e.owner.clone())
@@ -854,6 +997,12 @@ fn render_strip_sidecar(
     let mut doc = format!("# {mod_name}\n~ ledger: {LEDGER_VERSION}\n");
     if intro_block {
         doc.push_str("\n~ form: block\n");
+        if let Some(o) = intro_open.as_ref().filter(|o| *o != "/*!") {
+            doc.push_str(&format!("~ open: {o}\n"));
+        }
+        if let Some(c) = intro_close.as_ref().filter(|c| *c != "*/") {
+            doc.push_str(&format!("~ close: {c}\n"));
+        }
     }
     for l in intro {
         doc.push('\n');
@@ -865,14 +1014,23 @@ fn render_strip_sidecar(
     for name in &owners {
         doc.push_str(&format!("\n## {name}\n\n"));
         let mut had_docs = false;
-        for (n, body, form) in docs {
-            if n == name {
-                if *form == 1 {
+        for d in docs {
+            if d.name == *name {
+                if d.form == 1 {
                     doc.push_str("~ form: block\n");
-                } else if *form == 2 {
+                } else if d.form == 2 {
                     doc.push_str("~ form: inline\n");
                 }
-                for l in body {
+                if let Some(o) = &d.open {
+                    doc.push_str(&format!("~ open: {o}\n"));
+                }
+                if let Some(c) = &d.close {
+                    doc.push_str(&format!("~ close: {c}\n"));
+                }
+                if d.attrs_above > 0 {
+                    doc.push_str(&format!("~ attrs-above: {}\n", d.attrs_above));
+                }
+                for l in &d.body {
                     doc.push_str(&esc(l));
                     doc.push('\n');
                 }
@@ -904,7 +1062,16 @@ pub(crate) struct Section {
     pub docs: Vec<String>,
     /// doc form: 0 = `///` lines, 1 = multi-line `/** */`, 2 = one-line `/** */`
     pub docs_form: u8,
+    pub open: Option<String>,
+    pub close: Option<String>,
+    pub attrs_above: usize,
     pub notes: Vec<(String, String, usize, String)>,
+}
+/// Opener / closer of a `/*!` module-doc block, when not `/*!` / `*/`.
+#[derive(Default)]
+pub(crate) struct IntroMeta {
+    pub open: Option<String>,
+    pub close: Option<String>,
 }
 fn parse_note(l: &str) -> Option<(String, String, usize, String)> {
     let rest = l.strip_prefix("~ ")?;
@@ -941,7 +1108,10 @@ fn parse_note(l: &str) -> Option<(String, String, usize, String)> {
 /// Version 2 changed owner names (`r`-prefixed fields, impls whose generics
 /// hold `->`, fn-local items) and added the `\^` no-space doc marker, so a
 /// version-1 ledger no longer matches this tool's owners (docs/49 §10.3).
-pub(crate) const LEDGER_VERSION: u32 = 2;
+/// Version 3 (2026-12-19, docs/49 §14) added `~ open:` / `~ close:` /
+/// `~ attrs-above:` and joins item headers with multi-line generics, which
+/// renames the items under such impls.
+pub(crate) const LEDGER_VERSION: u32 = 3;
 /// The format version a ledger declares (1 when it declares none).
 pub(crate) fn ledger_version(s: &str) -> Option<u32> {
     match s.lines().nth(1).and_then(|l| l.strip_prefix("~ ledger: ")) {
@@ -949,7 +1119,8 @@ pub(crate) fn ledger_version(s: &str) -> Option<u32> {
         None => Some(1),
     }
 }
-pub(crate) fn parse_strip_sidecar(s: &str) -> (Vec<String>, bool, Vec<Section>) {
+pub(crate) fn parse_strip_sidecar(s: &str) -> (Vec<String>, bool, Vec<Section>, IntroMeta) {
+    let mut meta = IntroMeta::default();
     let mut intro = Vec::new();
     let mut intro_block = false;
     let mut sections: Vec<Section> = Vec::new();
@@ -966,6 +1137,9 @@ pub(crate) fn parse_strip_sidecar(s: &str) -> (Vec<String>, bool, Vec<Section>) 
                 owner: name.trim().to_string(),
                 docs: Vec::new(),
                 docs_form: 0,
+                open: None,
+                close: None,
+                attrs_above: 0,
                 notes: Vec::new(),
             });
             in_intro = false;
@@ -974,6 +1148,10 @@ pub(crate) fn parse_strip_sidecar(s: &str) -> (Vec<String>, bool, Vec<Section>) 
         if in_intro {
             if l == "~ form: block" && intro.is_empty() {
                 intro_block = true;
+            } else if let (Some(o), true) = (l.strip_prefix("~ open: "), intro.is_empty()) {
+                meta.open = Some(o.to_string());
+            } else if let (Some(c), true) = (l.strip_prefix("~ close: "), intro.is_empty()) {
+                meta.close = Some(c.to_string());
             } else if !l.is_empty() {
                 intro.push(unesc(l))
             }
@@ -992,6 +1170,20 @@ pub(crate) fn parse_strip_sidecar(s: &str) -> (Vec<String>, bool, Vec<Section>) 
                 sec.docs_form = 2;
                 continue;
             }
+            if let Some(o) = l.strip_prefix("~ open: ") {
+                sec.open = Some(o.to_string());
+                continue;
+            }
+            if let Some(c) = l.strip_prefix("~ close: ") {
+                sec.close = Some(c.to_string());
+                continue;
+            }
+            if let Some(n) = l.strip_prefix("~ attrs-above: ") {
+                if let Ok(n) = n.trim().parse() {
+                    sec.attrs_above = n;
+                    continue;
+                }
+            }
         }
         if l.starts_with("~ ") {
             if let Some(n) = parse_note(l) {
@@ -1003,7 +1195,7 @@ pub(crate) fn parse_strip_sidecar(s: &str) -> (Vec<String>, bool, Vec<Section>) 
             sec.docs.push(unesc(l))
         }
     }
-    (intro, intro_block, sections)
+    (intro, intro_block, sections, meta)
 }
 pub(crate) fn code_lines_of(stripped: &str) -> (Vec<SLine>, Vec<usize>) {
     let mut slines = Vec::new();
@@ -1020,6 +1212,8 @@ pub(crate) fn code_lines_of(stripped: &str) -> (Vec<SLine>, Vec<usize>) {
                 tail: None,
                 docs: Vec::new(),
                 docs_form: 0,
+                docs_open: None,
+                docs_close: None,
             });
             phys.push(i);
             continue;
@@ -1048,6 +1242,8 @@ pub(crate) fn code_lines_of(stripped: &str) -> (Vec<SLine>, Vec<usize>) {
             tail: None,
             docs: Vec::new(),
             docs_form: 0,
+            docs_open: None,
+            docs_close: None,
         });
         phys.push(i);
     }
@@ -1082,7 +1278,7 @@ pub(crate) fn split_owner_shadow(owner: &str) -> (String, usize) {
     (owner.to_string(), 1)
 }
 fn restore_source(stripped: &str, sidecar: &str) -> String {
-    let (intro, intro_block, sections) = parse_strip_sidecar(sidecar);
+    let (intro, intro_block, sections, imeta) = parse_strip_sidecar(sidecar);
     let lines: Vec<String> = stripped.lines().map(String::from).collect();
     let (slines, phys) = code_lines_of(stripped);
     let joined = join_raw(&slines);
@@ -1116,6 +1312,19 @@ fn restore_source(stripped: &str, sidecar: &str) -> String {
         }
         map
     };
+    // Where the module docs go: below any preamble comment block kept inline
+    // in the stripped file, past one separating blank.
+    let islot = {
+        let mut islot = 0;
+        while islot < lines.len() && cmap[islot] {
+            islot += 1;
+        }
+        if islot > 0 && islot < lines.len() && lines[islot].trim().is_empty() {
+            islot += 1;
+        }
+        islot
+    };
+    let has_intro = !intro.is_empty() || intro_block;
     for sec in &sections {
         // `owner#n` targets the n-th declaration sharing that label (cfg
         // std/no_std twins); a bare owner is occurrence 1.
@@ -1132,24 +1341,25 @@ fn restore_source(stripped: &str, sidecar: &str) -> String {
             {
                 // Docs go above the item's attributes; walk joined lines so a
                 // multi-line `#[cfg_attr(...)]` is skipped as one unit.
-                let mut kk = k;
-                while kk > 0 && joined[kk - 1].text.trim_start().starts_with("#[") {
-                    kk -= 1
-                }
+                // `attrs-above` keeps that many attribute lines above the docs.
+                let run = attr_run(&joined, k);
+                let kk = k - run + sec.attrs_above.min(run);
                 let mut p = phys[joined[kk].lo];
                 let ind = indent_of(&lines[phys[joined[k].lo]]);
-                while p > 0 && lines[p - 1].trim().starts_with("#[") {
+                while sec.attrs_above == 0 && p > 0 && attr_only(&lines[p - 1]) {
                     p -= 1
                 }
                 let slot = by_line.entry(p).or_default();
                 if sec.docs_form == 1 {
                     // reproduce the original `/** ... */` block form; inner
                     // lines were captured verbatim
-                    slot.push((1, format!("{ind}/**")));
+                    let open = sec.open.clone().unwrap_or(format!("{ind}/**"));
+                    let close = sec.close.clone().unwrap_or(format!("{ind}*/"));
+                    slot.push((1, open));
                     for d in &sec.docs {
                         slot.push((1, d.clone()));
                     }
-                    slot.push((1, format!("{ind}*/")));
+                    slot.push((1, close));
                 } else if sec.docs_form == 2 {
                     for d in &sec.docs {
                         slot.push((1, format!("{ind}/** {d} */")));
@@ -1199,7 +1409,9 @@ fn restore_source(stripped: &str, sidecar: &str) -> String {
                     while q > 0 && lines[q - 1].trim().is_empty() {
                         q -= 1
                     }
-                    if q < p && q > 0 && cmap[q - 1] {
+                    // never climb into the preamble above the module docs
+                    // (docs/49 §14: preamble, `//!`, blank, comment, item)
+                    if q < p && q > 0 && cmap[q - 1] && !(has_intro && q <= islot) {
                         p = q;
                         while p > 0 && cmap[p - 1] {
                             p -= 1
@@ -1220,9 +1432,9 @@ fn restore_source(stripped: &str, sidecar: &str) -> String {
     }
     let mut intro_lines: Vec<String> = Vec::new();
     if intro_block {
-        intro_lines.push("/*!".to_string());
+        intro_lines.push(imeta.open.unwrap_or("/*!".to_string()));
         intro_lines.extend(intro.iter().cloned());
-        intro_lines.push("*/".to_string());
+        intro_lines.push(imeta.close.unwrap_or("*/".to_string()));
     } else {
         for l in &intro {
             intro_lines.push(doc_line("//!", l));
@@ -1235,16 +1447,6 @@ fn restore_source(stripped: &str, sidecar: &str) -> String {
             out.push('\n');
         }
     } else if !intro_lines.is_empty() {
-        // The module docs sit below any preamble comment block kept inline in
-        // the stripped file: skip the leading run of comment lines plus one
-        // separating blank, then insert.
-        let mut islot = 0;
-        while islot < lines.len() && cmap[islot] {
-            islot += 1;
-        }
-        if islot > 0 && islot < lines.len() && lines[islot].trim().is_empty() {
-            islot += 1;
-        }
         let slot = by_line.entry(islot).or_default();
         for l in intro_lines.iter().rev() {
             slot.insert(0, (1, l.clone()));
@@ -1330,7 +1532,15 @@ pub fn strip_dir(src_dir: &str, out_dir: &str) -> Result<(), Box<dyn Error>> {
         let (entries, docs) = collect_strip(&st.slines, !st.intro.is_empty());
         ensure_parent(&format!("{out_dir}/{name}.rs"))?;
         fs::write(format!("{out_dir}/{name}.rs"), &st.text)?;
-        let sc = render_strip_sidecar(&name, &st.intro, st.intro_block, &docs, &entries);
+        let sc = render_strip_sidecar(
+            &name,
+            &st.intro,
+            st.intro_block,
+            &st.intro_open,
+            &st.intro_close,
+            &docs,
+            &entries,
+        );
         if !sc.is_empty() {
             fs::write(format!("{out_dir}/{name}.doc.md"), sc)?;
         }
@@ -1428,7 +1638,7 @@ pub fn roundtrip_dir(src_dir: &str, work_dir: &str) -> Result<(), Box<dyn Error>
             // the line-based owner walk shared by strip, restore and lens.
             let sc = fs::read_to_string(format!("{s1}/{name}.doc.md")).unwrap_or_default();
             if let (Some(paths), false) = (crate::oracle::item_paths(&orig), sc.is_empty()) {
-                let (_, _, sections) = parse_strip_sidecar(&sc);
+                let (_, _, sections, _) = parse_strip_sidecar(&sc);
                 for sec in sections {
                     let (base, _) = split_owner_shadow(&sec.owner);
                     if base.is_empty()

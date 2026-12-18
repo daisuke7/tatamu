@@ -116,7 +116,7 @@ fn sidecar_sections(file: &str) -> Vec<crate::strip::Section> {
                     crate::strip::LEDGER_VERSION
                 );
             }
-            let (intro, intro_block, mut sections) = parse_strip_sidecar(&s);
+            let (intro, intro_block, mut sections, _) = parse_strip_sidecar(&s);
             if !intro.is_empty() {
                 let stem = std::path::Path::new(file)
                     .file_stem()
@@ -128,6 +128,9 @@ fn sidecar_sections(file: &str) -> Vec<crate::strip::Section> {
                         owner: stem,
                         docs: intro,
                         docs_form: if intro_block { 1 } else { 0 },
+                        open: None,
+                        close: None,
+                        attrs_above: 0,
                         notes: Vec::new(),
                     },
                 );
