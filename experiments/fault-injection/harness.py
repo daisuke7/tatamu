@@ -47,8 +47,8 @@ F = [
   "                        if standalone {\n                            keep_whole = true;\n                        }",
   "                        if standalone {\n                            let _ = keep_whole;\n                        }"),
  ("C3", "strip.rs", "item docs dropped instead of written to ledger",
-  "            docs.push((\n                name,\n                std::mem::take(&mut doc_pool),\n                std::mem::take(&mut doc_pool_form),\n            ));",
-  "            let _ = (\n                name,\n                std::mem::take(&mut doc_pool),\n                std::mem::take(&mut doc_pool_form),\n            );"),
+  "            docs.push(DocOut {\n                name,",
+  "            let _ = (DocOut {\n                name,"),
  ("D1", "strip.rs", "owner not qualified by parent scope",
   "        Some((p, _, _)) => format!(\"{p}::{name}\"),", "        Some((_p, _, _)) => name,"),
  ("D2", "strip.rs", "cfg-twin section suffix off by one (#3 for 2nd)",
@@ -62,8 +62,8 @@ F = [
  ("E2", "strip.rs", "revert docs/38 #2 (cfg-twin shadow sections)",
   "            let name = if n > 1 {", "            let name = if false && n > 1 {"),
  ("E3", "strip.rs", "revert docs/38 #3 (multi-line attr walk-up in restore)",
-  "                while kk > 0 && joined[kk - 1].text.trim_start().starts_with(\"#[\") {",
-  "                while false && kk > 0 && joined[kk - 1].text.trim_start().starts_with(\"#[\") {"),
+  "                // `attrs-above` keeps that many attribute lines above the docs.\n                let run = attr_run(&joined, k);",
+  "                // `attrs-above` keeps that many attribute lines above the docs.\n                let run = 0 * attr_run(&joined, k);"),
 ]
 
 def run(cmd, cwd=None):

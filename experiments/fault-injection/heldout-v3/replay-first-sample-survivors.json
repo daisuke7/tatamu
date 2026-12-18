@@ -1,0 +1,204 @@
+[
+ {
+  "id": "M02",
+  "status": "survived",
+  "cli": false,
+  "new_line": 266
+ },
+ {
+  "id": "M04",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1300
+ },
+ {
+  "id": "M05",
+  "status": "survived",
+  "cli": false,
+  "new_line": 72
+ },
+ {
+  "id": "M06",
+  "status": "survived",
+  "cli": false,
+  "new_line": 464
+ },
+ {
+  "id": "M08",
+  "status": "survived",
+  "cli": false,
+  "new_line": 653
+ },
+ {
+  "id": "M13",
+  "status": "survived",
+  "cli": false,
+  "new_line": 97
+ },
+ {
+  "id": "M14",
+  "status": "survived",
+  "cli": false,
+  "new_line": 293
+ },
+ {
+  "id": "M18",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1119
+ },
+ {
+  "id": "M20",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1688
+ },
+ {
+  "id": "M21",
+  "status": "caught",
+  "cli": true,
+  "new_line": 1271
+ },
+ {
+  "id": "M22",
+  "status": "caught",
+  "cli": true,
+  "new_line": 1402
+ },
+ {
+  "id": "M28",
+  "status": "survived",
+  "cli": false,
+  "new_line": 130
+ },
+ {
+  "id": "M31",
+  "status": "survived",
+  "cli": false,
+  "new_line": 130
+ },
+ {
+  "id": "M33",
+  "status": "caught",
+  "cli": true,
+  "new_line": 623
+ },
+ {
+  "id": "M35",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1661
+ },
+ {
+  "id": "M37",
+  "status": "survived",
+  "cli": false,
+  "new_line": 88
+ },
+ {
+  "id": "M39",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1716
+ },
+ {
+  "id": "M40",
+  "status": "survived",
+  "cli": false,
+  "new_line": 259
+ },
+ {
+  "id": "M41",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1095
+ },
+ {
+  "id": "M44",
+  "status": "survived",
+  "cli": false,
+  "new_line": 126
+ },
+ {
+  "id": "M45",
+  "status": "survived",
+  "cli": false,
+  "new_line": 70
+ },
+ {
+  "id": "M47",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1704
+ },
+ {
+  "id": "M49",
+  "status": "survived",
+  "cli": false,
+  "new_line": 465
+ },
+ {
+  "id": "M50",
+  "status": "survived",
+  "cli": false,
+  "new_line": 65
+ },
+ {
+  "id": "M64",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1402
+ },
+ {
+  "id": "M68",
+  "status": "survived",
+  "cli": false,
+  "new_line": 101
+ },
+ {
+  "id": "M71",
+  "status": "caught",
+  "cli": true,
+  "new_line": 1473
+ },
+ {
+  "id": "M72",
+  "status": "survived",
+  "cli": false,
+  "new_line": 288
+ },
+ {
+  "id": "M74",
+  "status": "survived",
+  "cli": false,
+  "new_line": 174
+ },
+ {
+  "id": "M75",
+  "status": "caught",
+  "cli": false,
+  "new_line": 530
+ },
+ {
+  "id": "M76",
+  "status": "gone"
+ },
+ {
+  "id": "M78",
+  "status": "survived",
+  "cli": false,
+  "new_line": 1402
+ },
+ {
+  "id": "M79",
+  "status": "survived",
+  "cli": false,
+  "new_line": 623
+ },
+ {
+  "id": "M80",
+  "status": "survived",
+  "cli": false,
+  "new_line": 194
+ }
+]

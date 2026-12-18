@@ -1,0 +1,9 @@
+corvid roundtrip: 5 files, fixpoint failures 0, byte-exact restores 5/5 checks: inline-guarantee failures 0, unknown owners 0 
+memchr-2.8.3 roundtrip: 45 files, fixpoint failures 0, byte-exact restores 45/45 checks: inline-guarantee failures 0, unknown owners 3 
+regex-1.13.1 roundtrip: 12 files, fixpoint failures 0, byte-exact restores 12/12 checks: inline-guarantee failures 0, unknown owners 0 
+regex-automata-0.4.18 roundtrip: 72 files, fixpoint failures 0, byte-exact restores 72/72 checks: inline-guarantee failures 0, unknown owners 0 
+regex-syntax-0.8.11 roundtrip: 33 files, fixpoint failures 0, byte-exact restores 33/33 checks: inline-guarantee failures 0, unknown owners 0 
+self roundtrip: 8 files, fixpoint failures 0, byte-exact restores 8/8 checks: inline-guarantee failures 0, unknown owners 0 
+serde_core-1.0.229 roundtrip: 19 files, fixpoint failures 0, byte-exact restores 19/19 checks: inline-guarantee failures 0, unknown owners 9 
+serde_derive-1.0.229 roundtrip: 28 files, fixpoint failures 0, byte-exact restores 28/28 checks: inline-guarantee failures 0, unknown owners 1 
+serde-1.0.229 roundtrip: 24 files, fixpoint failures 0, byte-exact restores 24/24 checks: inline-guarantee failures 0, unknown owners 9 

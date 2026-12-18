@@ -84,11 +84,22 @@ def candidates(src_dir):
     return out
 
 def sh(cmd, cwd, timeout):
-    try:
-        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
-        return p.returncode, p.stdout + p.stderr
-    except subprocess.TimeoutExpired:
-        return "timeout", ""
+    """Run cmd in its own process group with output in a temp file. On
+    timeout the whole group is killed: a mutant that loops forever inside a
+    `tatamu` spawned by `cargo test` would otherwise keep the output pipe
+    open and hang the run (it did, docs/49 §14)."""
+    import signal, tempfile
+    with tempfile.TemporaryFile(mode="w+") as f:
+        p = subprocess.Popen(cmd, cwd=cwd, stdout=f, stderr=subprocess.STDOUT,
+                             text=True, start_new_session=True)
+        try:
+            p.wait(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)
+            p.wait()
+            return "timeout", ""
+        f.seek(0)
+        return p.returncode, f.read()
 
 def main():
     mode, tool = sys.argv[1], sys.argv[2]
@@ -130,9 +141,10 @@ def main():
             shutil.rmtree(work, ignore_errors=True)
             fx = sh([bin_, "roundtrip", os.path.join(tool, "tests/fixtures"), work + "/fx"], tool, 120)[0]
             se = sh([bin_, "roundtrip", src, work + "/self"], tool, 120)[0]
-            tc, tlog = sh(["cargo", "test", "--release", "--offline", "-q"], tool, 600)
+            tc, tlog = sh(["cargo", "test", "--release", "--offline", "-q"], tool, 180)
             r.update({"cli_fixtures": fx, "cli_self": se, "tests": tc,
                       "failed_tests": re.findall(r"^    (\w+)$", tlog, re.M)})
+            # a timeout counts as caught, as in cargo-mutants
             r["cli_caught"] = fx != 0 or se != 0
             r["ci_caught"] = r["cli_caught"] or tc != 0
             r["status"] = "caught" if r["ci_caught"] else "survived"
