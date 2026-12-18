@@ -2,6 +2,7 @@ mod comments;
 mod compare;
 mod items;
 mod lens;
+mod oracle;
 mod strip;
 mod textual;
 use crate::comments::*;

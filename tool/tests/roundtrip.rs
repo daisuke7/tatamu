@@ -50,6 +50,15 @@ fn assert_roundtrip_identity(src: &Path, tag: &str) {
         String::from_utf8_lossy(&st.stdout),
         String::from_utf8_lossy(&st.stderr)
     );
+    // The CLI reports ledger owners that syn cannot find as item paths but
+    // does not fail on them (macro-declared items are invisible to syn). On
+    // the fixtures and on this crate there are none, so any is a fault
+    // shared by strip and restore (docs/49 §4.3).
+    let stdout = String::from_utf8_lossy(&st.stdout);
+    assert!(
+        stdout.contains("unknown owners 0"),
+        "ledger names an owner that is not an item path for {src:?}:\n{stdout}"
+    );
     let mut files = Vec::new();
     rs_files(src, "", &mut files);
     assert!(!files.is_empty(), "no .rs files under {src:?}");
@@ -97,5 +106,40 @@ fn lens_notes_finds_module_and_item_docs() {
         .unwrap();
     let ttext = String::from_utf8_lossy(&twin.stdout).to_string();
     assert!(ttext.contains("Twin under std") && ttext.contains("Twin without std"));
+    let _ = fs::remove_dir_all(&work);
+}
+
+/// A ledger of another format version must be refused before anything is
+/// written: owners are matched by name, and version 1 named some of them
+/// differently (docs/49 §10.3).
+#[test]
+fn restore_refuses_foreign_ledger_versions() {
+    let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
+    let work = work_dir("version");
+    let stripped = work.join("stripped");
+    let st = Command::new(bin())
+        .args(["strip", fixtures.to_str().unwrap(), stripped.to_str().unwrap()])
+        .output()
+        .unwrap();
+    assert!(st.status.success(), "strip failed");
+    let ledger = stripped.join("edge.doc.md");
+    let text = fs::read_to_string(&ledger).unwrap();
+    assert_eq!(text.lines().nth(1), Some("~ ledger: 2"), "version line missing");
+    // version 1 (no line) and an unknown future version are both refused
+    for (tag, edited) in [
+        ("v1", text.replacen("~ ledger: 2\n", "", 1)),
+        ("v3", text.replacen("~ ledger: 2", "~ ledger: 3", 1)),
+    ] {
+        fs::write(&ledger, &edited).unwrap();
+        let out = work.join(format!("restored-{tag}"));
+        let rs = Command::new(bin())
+            .args(["restore", stripped.to_str().unwrap(), out.to_str().unwrap()])
+            .output()
+            .unwrap();
+        assert!(!rs.status.success(), "{tag}: restore accepted a foreign ledger");
+        let err = String::from_utf8_lossy(&rs.stderr);
+        assert!(err.contains("refusing to restore") && err.contains("edge.doc.md"), "{tag}: {err}");
+        assert!(!out.exists(), "{tag}: restore wrote output before refusing");
+    }
     let _ = fs::remove_dir_all(&work);
 }

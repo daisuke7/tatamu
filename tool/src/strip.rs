@@ -317,13 +317,13 @@ fn strip_source(src: &str) -> Stripped {
             }
             // mixing `//!` lines with a `/*!` block falls back to line form
             intro_block = false;
-            intro.push(t[3..].strip_prefix(" ").unwrap_or(&t[3..]).to_string());
+            intro.push(doc_text(&t[3..]));
             continue;
         }
         if t.starts_with("///") && !t.starts_with("////") {
             // mixing `///` lines with a `/** */` block falls back to line form
             docs_form = 0;
-            pending_docs.push(t[3..].strip_prefix(" ").unwrap_or(&t[3..]).to_string());
+            pending_docs.push(doc_text(&t[3..]));
             continue;
         }
         let (code, above, safety_tail, gap) = cut_line_comment(&line, true);
@@ -401,11 +401,7 @@ fn strip_source(src: &str) -> Stripped {
         }
     } else {
         for d in &pending_docs {
-            out.push(if d.is_empty() {
-                "///".to_string()
-            } else {
-                format!("/// {d}")
-            });
+            out.push(doc_line("///", d));
         }
     }
     Stripped {
@@ -518,7 +514,7 @@ fn variant_name(t: &str) -> Option<String> {
 fn field_name(t: &str) -> Option<String> {
     static RE_FIELD: OnceLock<regex::Regex> = OnceLock::new();
     crate::textual::re(
-        r"^(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?r?#?(\w+)\s*:",
+        r"^(?:#\[[^\]]*\]\s*)*(?:pub(?:\([^)]*\))?\s+)?(?:r#)?(\w+)\s*:",
         &RE_FIELD,
     )
     .captures(t)
@@ -533,6 +529,12 @@ pub(crate) fn owner_walk(joined: &[JoinedRaw]) -> Vec<(String, bool)> {
     // wraps long where clauses that way) parks its label here; the brace line
     // completes the push.
     let mut pending_scope: Option<(String, i64)> = None;
+    // Items declared inside a body are named under the item that owns the
+    // body (`body_base`), or under a local impl/struct/fn that encloses them
+    // (`body_stack`: label, depth before its `{`). Naming them under the
+    // sticky `owner` chained siblings: `f::MIN_LEN::MAX_LEN` (docs/49 §9.2).
+    let mut body_base = String::new();
+    let mut body_stack: Vec<(String, i64)> = Vec::new();
     for j in joined {
         let t = j.text.trim();
         if let Some((label, kind)) = pending_scope.take() {
@@ -617,15 +619,44 @@ pub(crate) fn owner_walk(joined: &[JoinedRaw]) -> Vec<(String, bool)> {
                 resolved = true;
             }
         } else if depth0 > scope_depth && !owner.is_empty() {
-            // an item declared inside a body (fn-local struct/enum/const):
-            // label it under the sticky owner so its docs have a home
-            if let Some(name) = decl_name(t).or_else(|| macro_rules_name(t)) {
-                owner = format!("{owner}::{name}");
+            // an item declared inside a body (fn-local struct/enum/const/
+            // impl): label it under the enclosing item so its docs have a home
+            let base = body_stack
+                .last()
+                .map(|s| s.0.clone())
+                .unwrap_or_else(|| body_base.clone());
+            let head = t
+                .trim_start()
+                .strip_prefix("unsafe ")
+                .unwrap_or(t.trim_start());
+            let label = if let Some(ty) = impl_target(head) {
+                Some(format!("{base}::{ty}"))
+            } else {
+                decl_name(t)
+                    .or_else(|| macro_rules_name(t))
+                    .map(|name| format!("{base}::{name}"))
+            };
+            if let Some(label) = label {
+                owner = label.clone();
                 resolved = true;
+                if net > 0 {
+                    body_stack.push((label, depth0));
+                }
             }
+        }
+        if resolved && depth0 == scope_depth {
+            body_base = owner.clone();
+            body_stack.clear();
         }
         owners.push((owner.clone(), resolved));
         depth0 += net;
+        while let Some((_, od)) = body_stack.last() {
+            if depth0 <= *od {
+                body_stack.pop();
+            } else {
+                break;
+            }
+        }
         while let Some((_, od, _)) = stack.last() {
             if depth0 <= *od {
                 stack.pop();
@@ -758,7 +789,33 @@ fn collect_strip(
 fn t_is_attr(t: &str) -> bool {
     t.trim_start().starts_with("#[")
 }
+/// In-memory marker for a doc line whose text follows `///` (or `//!`)
+/// with no space, as in `///\tcode` (regex-syntax `hir/mod.rs`). The
+/// ledger spells it `\^`; restore then emits no separator (docs/49 §9.1).
+pub(crate) const NOSP: char = '\u{1}';
+/// Text of a `///`/`//!` line after its marker: one separating space is
+/// dropped; a non-empty text with no space gets [`NOSP`].
+fn doc_text(rest: &str) -> String {
+    match rest.strip_prefix(' ') {
+        Some(r) => r.to_string(),
+        None if rest.is_empty() => String::new(),
+        None => format!("{NOSP}{rest}"),
+    }
+}
+/// Inverse of [`doc_text`]: `prefix` is `///` or `//!` with its indent.
+fn doc_line(prefix: &str, d: &str) -> String {
+    if d.is_empty() {
+        prefix.to_string()
+    } else if let Some(r) = d.strip_prefix(NOSP) {
+        format!("{prefix}{r}")
+    } else {
+        format!("{prefix} {d}")
+    }
+}
 fn esc(l: &str) -> String {
+    if let Some(r) = l.strip_prefix(NOSP) {
+        return format!("\\^{r}");
+    }
     if l.is_empty() {
         return "\\".to_string();
     }
@@ -769,6 +826,9 @@ fn esc(l: &str) -> String {
     }
 }
 fn unesc(l: &str) -> String {
+    if let Some(r) = l.strip_prefix("\\^") {
+        return format!("{NOSP}{r}");
+    }
     if l.starts_with('\\') {
         l[1..].to_string()
     } else {
@@ -791,7 +851,7 @@ fn render_strip_sidecar(
             owners.push(e.owner.clone())
         }
     }
-    let mut doc = format!("# {mod_name}\n");
+    let mut doc = format!("# {mod_name}\n~ ledger: {LEDGER_VERSION}\n");
     if intro_block {
         doc.push_str("\n~ form: block\n");
     }
@@ -876,6 +936,19 @@ fn parse_note(l: &str) -> Option<(String, String, usize, String)> {
     }
     None
 }
+/// Ledger format version, written as `~ ledger: N` on the line after the
+/// title. Ledgers without the line are version 1 (before 2026-12-19).
+/// Version 2 changed owner names (`r`-prefixed fields, impls whose generics
+/// hold `->`, fn-local items) and added the `\^` no-space doc marker, so a
+/// version-1 ledger no longer matches this tool's owners (docs/49 §10.3).
+pub(crate) const LEDGER_VERSION: u32 = 2;
+/// The format version a ledger declares (1 when it declares none).
+pub(crate) fn ledger_version(s: &str) -> Option<u32> {
+    match s.lines().nth(1).and_then(|l| l.strip_prefix("~ ledger: ")) {
+        Some(v) => v.trim().parse().ok(),
+        None => Some(1),
+    }
+}
 pub(crate) fn parse_strip_sidecar(s: &str) -> (Vec<String>, bool, Vec<Section>) {
     let mut intro = Vec::new();
     let mut intro_block = false;
@@ -883,6 +956,9 @@ pub(crate) fn parse_strip_sidecar(s: &str) -> (Vec<String>, bool, Vec<Section>) 
     let mut in_intro = true;
     for (i, l) in s.lines().enumerate() {
         if i == 0 && l.starts_with("# ") {
+            continue;
+        }
+        if i == 1 && l.starts_with("~ ledger: ") {
             continue;
         }
         if let Some(name) = l.strip_prefix("## ") {
@@ -1082,11 +1158,7 @@ fn restore_source(stripped: &str, sidecar: &str) -> String {
                     for d in &sec.docs {
                         slot.push((
                             1,
-                            if d.is_empty() {
-                                format!("{ind}///")
-                            } else {
-                                format!("{ind}/// {d}")
-                            },
+                            doc_line(&format!("{ind}///"), d),
                         ));
                     }
                 }
@@ -1153,11 +1225,7 @@ fn restore_source(stripped: &str, sidecar: &str) -> String {
         intro_lines.push("*/".to_string());
     } else {
         for l in &intro {
-            intro_lines.push(if l.is_empty() {
-                "//!".to_string()
-            } else {
-                format!("//! {l}")
-            });
+            intro_lines.push(doc_line("//!", l));
         }
     }
     let mut out = String::new();
@@ -1272,6 +1340,13 @@ pub fn strip_dir(src_dir: &str, out_dir: &str) -> Result<(), Box<dyn Error>> {
                 bad += 1;
                 "AST-MISMATCH".to_string()
             }
+            // The original may be beyond syn (macro-heavy crates): skip then.
+            // But if the original parses and the stripped text does not,
+            // strip broke the code (docs/49 §4.2).
+            Err(e) if syn::parse_file(&src).is_ok() => {
+                bad += 1;
+                format!("AST-MISMATCH (stripped output does not parse: {e})")
+            }
             Err(e) => format!("AST-SKIP ({e})"),
         };
         eprintln!("strip {name}.rs: {status}");
@@ -1282,6 +1357,30 @@ pub fn strip_dir(src_dir: &str, out_dir: &str) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 pub fn restore_dir(src_dir: &str, out_dir: &str) -> Result<(), Box<dyn Error>> {
+    // Refuse ledgers of another format version before writing anything:
+    // owners are matched by name, and a mismatch would silently drop or
+    // misplace comments (docs/49 §10.3).
+    let mut foreign = Vec::new();
+    for name in rs_names(src_dir)? {
+        let sc = fs::read_to_string(format!("{src_dir}/{name}.doc.md")).unwrap_or_default();
+        if sc.is_empty() {
+            continue;
+        }
+        match ledger_version(&sc) {
+            Some(LEDGER_VERSION) => {}
+            Some(v) => foreign.push(format!("{name}.doc.md (version {v})")),
+            None => foreign.push(format!("{name}.doc.md (unreadable version line)")),
+        }
+    }
+    if !foreign.is_empty() {
+        return Err(format!(
+            "refusing to restore: {} ledger(s) are not format version {LEDGER_VERSION}: {}. \
+             Restore them with the tatamu that stripped them, or strip the original sources again.",
+            foreign.len(),
+            foreign.join(", ")
+        )
+        .into());
+    }
     fs::create_dir_all(out_dir)?;
     for name in rs_names(src_dir)? {
         let stripped = fs::read_to_string(format!("{src_dir}/{name}.rs"))?;
@@ -1307,8 +1406,44 @@ pub fn roundtrip_dir(src_dir: &str, work_dir: &str) -> Result<(), Box<dyn Error>
     let mut fix_bad = 0;
     let mut exact = 0;
     let mut total = 0;
+    let mut inline_bad = 0;
+    let mut owner_unknown = 0;
     for name in rs_names(src_dir)? {
         total += 1;
+        // Guarantees check (docs/49 §4.4): SAFETY comments and plain block
+        // comments must still be inline in the stripped file.
+        {
+            let orig = fs::read_to_string(format!("{src_dir}/{name}.rs"))?;
+            let stripped = fs::read_to_string(format!("{s1}/{name}.rs"))?;
+            let (so, po) = crate::oracle::inline_counts(&orig);
+            let (ss, ps) = crate::oracle::inline_counts(&stripped);
+            if so != ss || po != ps {
+                inline_bad += 1;
+                println!(
+                    "inline {name}.rs: SAFETY lines {so}->{ss}, plain /* {po}->{ps}"
+                );
+            }
+            // Owner check (docs/49 §4.3): every ledger section must name an
+            // item path that syn finds in the original, independently of
+            // the line-based owner walk shared by strip, restore and lens.
+            let sc = fs::read_to_string(format!("{s1}/{name}.doc.md")).unwrap_or_default();
+            if let (Some(paths), false) = (crate::oracle::item_paths(&orig), sc.is_empty()) {
+                let (_, _, sections) = parse_strip_sidecar(&sc);
+                for sec in sections {
+                    let (base, _) = split_owner_shadow(&sec.owner);
+                    if base.is_empty()
+                        || base == "(mod)"
+                        || base.rsplit("::").next().unwrap_or("").starts_with("use ")
+                    {
+                        continue;
+                    }
+                    if !paths.contains(&base) {
+                        owner_unknown += 1;
+                        println!("owner {name}.rs: `{base}` is not an item path");
+                    }
+                }
+            }
+        }
         let a = fs::read_to_string(format!("{s1}/{name}.rs"))?;
         let b = fs::read_to_string(format!("{s2}/{name}.rs"))?;
         let da = fs::read_to_string(format!("{s1}/{name}.doc.md")).unwrap_or_default();
@@ -1329,8 +1464,22 @@ pub fn roundtrip_dir(src_dir: &str, work_dir: &str) -> Result<(), Box<dyn Error>
         );
     }
     println!("roundtrip: {total} files, fixpoint failures {fix_bad}, byte-exact restores {exact}/{total}");
+    println!("checks: inline-guarantee failures {inline_bad}, unknown owners {owner_unknown}");
+    // The gate is fixpoint + byte equality + the inline guarantee. Unknown
+    // owners are reported but not fatal: the syn oracle cannot see items
+    // that macros declare (docs/49 §7).
+    let mut errs = Vec::new();
     if fix_bad > 0 {
-        return Err(format!("{fix_bad} fixpoint failure(s)").into());
+        errs.push(format!("{fix_bad} fixpoint failure(s)"));
+    }
+    if exact < total {
+        errs.push(format!("{} non-byte-exact restore(s)", total - exact));
+    }
+    if inline_bad > 0 {
+        errs.push(format!("{inline_bad} inline-guarantee failure(s)"));
+    }
+    if !errs.is_empty() {
+        return Err(errs.join(", ").into());
     }
     Ok(())
 }

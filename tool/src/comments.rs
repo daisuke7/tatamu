@@ -211,20 +211,56 @@ pub fn impl_target(t: &str) -> Option<String> {
     static RE_FOR: OnceLock<regex::Regex> = OnceLock::new();
     static RE_IMPL: OnceLock<regex::Regex> = OnceLock::new();
     let head = t.trim_start();
-    if !head.starts_with("impl") {
-        return None;
-    }
+    let rest = head.strip_prefix("impl")?;
+    // Skip the impl's own generic parameters by bracket depth: a bound such
+    // as `F: Fn() -> T` holds a `>` that closes nothing (docs/49 §9.2).
+    let trimmed = rest.trim_start();
+    let rest = if trimmed.starts_with('<') {
+        let b = trimmed.as_bytes();
+        let mut depth = 0i64;
+        let mut end = None;
+        for i in 0..b.len() {
+            match b[i] {
+                b'<' => depth += 1,
+                b'>' if i > 0 && b[i - 1] == b'-' => {}
+                b'>' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        end = Some(i + 1);
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+        match end {
+            Some(e) => &trimmed[e..],
+            // unbalanced on this line: keep the earlier, lazy reading
+            None => return impl_target_lazy(head),
+        }
+    } else {
+        rest
+    };
     if let Some(c) = re(
         r"\bfor\s+&?(?:mut\s+)?(?:dyn\s+)?(?:[\w]+::)*([A-Za-z_]\w*)",
         &RE_FOR,
     )
-    .captures(head)
+    .captures(rest)
     {
         return Some(c[1].to_string());
     }
     re(
-        r"^impl\s*(?:<[^{]*?>)?\s*&?(?:mut\s+)?(?:dyn\s+)?(?:[\w]+::)*([A-Za-z_]\w*)",
+        r"^\s*&?(?:mut\s+)?(?:dyn\s+)?(?:[\w]+::)*([A-Za-z_]\w*)",
         &RE_IMPL,
+    )
+    .captures(rest)
+    .map(|c| c[1].to_string())
+}
+fn impl_target_lazy(head: &str) -> Option<String> {
+    static RE_LAZY: OnceLock<regex::Regex> = OnceLock::new();
+    re(
+        r"^impl\s*(?:<[^{]*?>)?\s*&?(?:mut\s+)?(?:dyn\s+)?(?:[\w]+::)*([A-Za-z_]\w*)",
+        &RE_LAZY,
     )
     .captures(head)
     .map(|c| c[1].to_string())

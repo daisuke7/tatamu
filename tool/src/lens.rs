@@ -110,6 +110,12 @@ fn sidecar_sections(file: &str) -> Vec<crate::strip::Section> {
     };
     match fs::read_to_string(&sc_path) {
         Ok(s) => {
+            if crate::strip::ledger_version(&s) != Some(crate::strip::LEDGER_VERSION) {
+                eprintln!(
+                    "warning: {sc_path} is not ledger format version {}; owner names may differ",
+                    crate::strip::LEDGER_VERSION
+                );
+            }
             let (intro, intro_block, mut sections) = parse_strip_sidecar(&s);
             if !intro.is_empty() {
                 let stem = std::path::Path::new(file)
@@ -135,7 +141,7 @@ fn sidecar_sections(file: &str) -> Vec<crate::strip::Section> {
 fn print_section(sec: &crate::strip::Section) {
     println!("## {}", sec.owner);
     for d in &sec.docs {
-        println!("{d}");
+        println!("{}", d.trim_start_matches(crate::strip::NOSP));
     }
     for (kind, anchor, nth, text) in &sec.notes {
         let ord = if *nth > 1 {
